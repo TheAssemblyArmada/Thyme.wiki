@@ -28,13 +28,15 @@ These are the different casing styles that are used throughout the code. They wi
 
 #### General
 
-* C++11 is the language level the code must compile under, but only use features that aid readability or maintainability, not just to type less code and be more "productive".
+* C++11 is the language level the code must compile under, but only use features that aid readability or maintainability, not just to type less code and be more productive.
 * Indents use spaces, 4 spaces to be exact.
 * Lines are up to 125 characters long as it is the longest length GitHub diff viewer supports.
 
 #### Comments
 
-* Use '//' for comments within classes and functions, use '/** documentation */' bocks outside functions and classes to document their purpose along with doxygen tags as nessesary (useful for producing documentation with doxygen).
+* Use '//' for general comments within classes and functions.
+* Use '/** documentation */' blocks outside functions and classes to document their purpose along with doxygen tags as necessary (useful for producing documentation with doxygen).
+* Use /// doxygen blocks to do single inline documentation comments.
 * In general try and avoid comments after lines except for struct and class members.
 
 ```C
@@ -53,6 +55,7 @@ void Useful_Function()
 SomeClass
 {
     int m_someMember; // This is a comment on the members purpose.
+    int m_otherMember; /// This is a document comment on the members purpose.
 }
 ```
 
@@ -138,9 +141,10 @@ void Some_Function(int some_parameter)
 * If you have enums that go from 0 in an unbroken ascending order, don't bother specifying values for them, only specify where the pattern is broken.
 * Leave a trailing ',' in an enum to make it easier for anyone wanting to expand it.
 * Structs should only be used if you want a POD struct, if you want member functions (methods) and/or special constructors or destructors but still want members public, use a class and follow class conventions instead with a public accessor for the member variables.
-* For 3D math primitives, you can use simple names such as x, y and z for a vector and have them public, but still use class rather than struct as you will likely need many methods for the class.
+* For classes where members are intended to be generally public such as 3D math primitives, you can use the struct member naming convention, but still use class rather than struct where class methods are needed.
 * Class access level descriptors are indented at the level of the class, not class members.
-* Only functions that fit on one line should be declared within a class. If they are intended to be inline, but don't fit, define them outside the class as an inline function.
+* Single statement functions should always be declared within a class.
+* Small inline functions can either be declared within a class or if there are a lot of them declared with the "inline" keyword in the header outside the class declaration.
 * If you think you might ever derive from a class, you should probably declare a virtual destructor so that the correct destructor gets called no matter what type of pointer the class is accessed from. If its to reimplement an existing class within the game, you will need to match whatever the game does until Thyme is standalone.
 * Class constructor should used an initialisation list for all variables it is possible for. For long lists, one variable per line.
 
@@ -172,14 +176,14 @@ class SomeClass
 public:
     SomeClass();
     virtual ~SomeClass() {}
-    
+
     int Get_Member_Var() { return m_someMemberVar; }
     void Print_Stuff();
 private:
     int m_someMemberVar;
 }
 
-// We want it inlined, but too big to fit in class declaration.
+// We want it inlined but not in the class declaration.
 inline SomeClass::Print_Stuff()
 {
     for (int i = 0; i < m_someMemberVar; ++i) {
@@ -202,49 +206,52 @@ LotOMembers::LotOMembers() :
 * Scope opening brace on the end of the line rather than a new line.
 * Spaces after the control keyword and before the opening brace.
 * Else follows immediately after the closing brace of the previous scope, again no new line.
-* Use single line if statements only for trivial returns, for other operations open a new scope.
 * Use single line switch cases only if all cases are trivial returns or breaks, otherwise use a new line and indent for all cases.
 * Cases are indented one level.
 * Comment where a case fall through is intentional.
 * Always include a default case in a switch.
 * Be explicit about what conditional you are checking, only use '!' when checking bools and bitwise flag checks, though flag checks can also be explicit if you wish.
+* You don't need to access the previous value of an increment variable in a for loop so use the pre increment operator ```++i``` not post ```i++```.
+* New scopes at the same indent level should have new lines before and after them, but not at different indent levels.
 
 ```C
 void Function_With_Conditionals(const char *char_ptr, bool is_boolean, int flags)
 {
-    // Optional form
-    //if (char_ptr == nullptr) return;
-    //if (*char_ptr == '\0') return;
 
     if (char_ptr == nullptr || *char_ptr == '\0') {
         return;
     }
 
     if (!is_boolean) {
-        // Do stuff
+        [...]
     }
 
     if (flags & FLAG_CONST_ONE) {
-        // Do stuff
+        [...]
     } else if ((flag & FLAG_CONST_TWO) && !(flag & FLAG_CONST_THREE)) {
-        // Do alternate stuff
+        [...]
     } else {
-        // Do this instead
+        [...]
     }
 
     switch (flags) {
         case 1: // Fallthrough
         case 2:
-            // Do stuff
+            [...]
             break;
         case 3:
-            // Do other stuff
+            [...]
+            // Fallthrough
+        case 4: {
+            [...]
+        }
+            break;
         default:
             break;
     }
 
     for (int i = 0; i < 100; ++i) {
-        // Do stuff
+        [...]
     }
 
     while (*char_ptr != '\0') {
@@ -254,6 +261,12 @@ void Function_With_Conditionals(const char *char_ptr, bool is_boolean, int flags
     do {
         ++char_ptr;
     } while (*char_ptr == '\0')
+
+    while (true) {
+        while (false) {
+            [...]
+        }
+    }
 }
 ````
 
@@ -265,7 +278,7 @@ void Function_With_Conditionals(const char *char_ptr, bool is_boolean, int flags
 * Don't use bit shift operators to try and optimise multiplication or division of numbers that are a power of 2. Just write what you mean and rely on the compiler doing the micro optimisation. Use bit shift when you mean bit shift.
 * The remainder operator % does not work on negative numbers the way it does in some other languages. Best to cast to unsigned before using it if the value can possibly be negative or you know what it will do and expect it.
 * The ternary operator should have spaces around each part of the operator.
-* For long statements, put line breaks in after the operator.
+* For long statements, put line breaks in before the operator.
 
 ```C
 void Some_Math_Function()
@@ -279,16 +292,17 @@ void Some_Math_Function()
         j += i + i;
 
         // Break styles if lines run long
-        j += some_very_long_named_bool ?
-            50 :
-            25;
-        j += i +
-            i;
+        j += some_very_long_named_bool
+            ? 50
+            : 25;
+        j += i
+            + i;
    }
 }
 
 ```
 
-#### WIP
+#### Data Variable definitions.
 
-More to come.
+* Static data should generally by defined at the top of a .cpp file or the top of a function if its static data local to that function.
+* Clang format can be disabled for a small block of code if you want it to be formatted a certain way with ```// clang-format off``` and ```// clang-format on``` directive comments.
