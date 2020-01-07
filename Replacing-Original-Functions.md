@@ -49,7 +49,7 @@ Hook_Function(0x004469C0, FileSystem::Are_Music_Files_On_CD);
 Hook_Method(0x00446770, &FileSystem::Get_File_List_From_Dir);
 ```
 
-The Hook_Function and Hook_Method functions take an integer which represents the address of the original function to replace and function pointe to the function you want to replace it with. For hooking class methods, the leading & before the function name to get a member function pointer is mandatory, but is optional for static member functions and free functions.
+The Hook_Function and Hook_Method functions take an integer which represents the address of the original function to replace and function pointer to the function you want to replace it with. For hooking class methods, the leading & before the function name to get a member function pointer is mandatory, but is optional for static member functions and free functions.
 
 If you want to hook an overloaded function, where more than one function share a name, then you need to use a static cast to force the variant of the function you want to hook.
 
