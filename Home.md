@@ -17,7 +17,7 @@ These are mostly placeholders as the wiki is very much a work in progress.
 ### Contributing
 
 #### Analysing Original Binaries
-[[Analysis Links]]  
+[[Useful Analysis Links]]  
 [[Importing Into Ghidra]]  
 
 #### Code
