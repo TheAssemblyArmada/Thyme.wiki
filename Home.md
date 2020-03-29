@@ -1,6 +1,6 @@
-Hello and welcome to the Thyme wiki.  
+Hello and welcome to the Assembly Armada wiki.  
 
-In time we hope to grow this wiki to capture as much information about the Thyme engine (and by extension the SAGE engine) as possible.  
+In time we hope to grow this wiki to capture as much information about the various C&C game engines as possible.  
 This will include technical information such as file formats and engine details as they are worked out, as well as more generally useful information such as FAQs, how tos, modding guides and such.  
 
 ## Pages
@@ -8,14 +8,20 @@ This will include technical information such as file formats and engine details 
 These are mostly placeholders as the wiki is very much a work in progress.
 
 ### General Information
+
+#### Thyme Project
 [[Changes To Original]]  
 [[Compiling Thyme]]  
 [[Create a Patched Executable]]
 
 ### Contributing
 
+#### Analysing Original Binaries
+[[Analysis Links]]  
+[[Importing Into Ghidra]]  
+
 #### Code
-[[Style Guide]]  
+[[Thyme Style Guide]]  
 [[Commit Messages]]  
 [[Replacing Original Functions]]  
 [[Calling Original Functions]]  
@@ -24,7 +30,8 @@ These are mostly placeholders as the wiki is very much a work in progress.
 [[What To Include]]
 
 ### Technical Information
-#### File Formats
+
+#### SAGE File Formats
 [[Compiled String File Format]]  
 [[BIG File Format]]  
 
