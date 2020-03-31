@@ -18,4 +18,16 @@ Note that it is also possible to import them one at a time using the "Filesystem
 
 #### Importing Data From Other users
 
-Coming soon.
+1. Get some importable xml data such as found on the [[Useful Analysis Links]] page.
+
+2. Import the relevant binary and perform the initial analysis on it as per the basic video guide from the [Ghidra](https://ghidra-sre.org/) download page.
+
+3. From the CodeBrowser window, select `File > Add To Program...` and browse to the xml file you are going to import from.
+
+4. In the import window that opens, you can either click OK to import everything from the xml file or you can select options to limit what you import.
+
+[[https://user-images.githubusercontent.com/2813117/78017316-fa720180-7343-11ea-88d4-61ce8079cc9d.png|alt=XML%20Import]]
+
+[[https://user-images.githubusercontent.com/2813117/78017338-08278700-7344-11ea-9320-bb8b45020704.png|alt=XML%20Options]]
+
+5. The xml files provided in the [[Useful Analysis Links]] page contain only type data and function symbols so limiting the import as above shouldn't make a difference.

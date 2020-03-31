@@ -11,7 +11,8 @@ The main tools available for static analysis of compiled computer programs are I
 
 Can't analyse binaries without binaries to analyse.
 
-[SAGE Binary Files](https://www.mediafire.com/file/peqpy918d1jk47a/zh_binaries.zip/file)
+[ZH Binary Files](https://www.mediafire.com/file/peqpy918d1jk47a/zh_binaries.zip/file)  
+[ZH Ghidra XML Files](https://www.mediafire.com/file/aq1jpo5or1e5qtd/zh_xml.zip/file)
 
 #### Useful Guides
 
