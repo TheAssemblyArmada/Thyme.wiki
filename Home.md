@@ -21,9 +21,13 @@ These are mostly placeholders as the wiki is very much a work in progress.
 [[Useful Analysis Links]]  
 [[Importing Into Ghidra]]  
 
-#### Code
-[[Thyme Style Guide]]  
+#### Version Control
+[[Set Up Github Forks]]  
+[[Work With Git Branches]]  
 [[Commit Messages]]  
+
+#### Code
+[[Thyme Style Guide]]
 [[Replacing Original Functions]]  
 [[Calling Original Functions]]  
 
