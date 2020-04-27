@@ -24,6 +24,7 @@ These are mostly placeholders as the wiki is very much a work in progress.
 #### Version Control
 [[Set Up Github Forks]]  
 [[Work With Git Branches]]  
+[[Using Fixup Commits]]  
 [[Commit Messages]]  
 
 #### Code
