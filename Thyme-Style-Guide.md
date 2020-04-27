@@ -52,7 +52,7 @@ void Useful_Function()
 /**
  * This is a description of the classes purpose
  */
-SomeClass
+class SomeClass
 {
     int m_someMember; // This is a comment on the members purpose.
     int m_otherMember; /// This is a document comment on the members purpose.
@@ -179,7 +179,7 @@ class SomeClass
 public:
     SomeClass();
     virtual ~SomeClass() {}
-    virtual void Some_Virtual+Method() = 0;
+    virtual void Some_Virtual_Method() = 0;
     operator int() {}
     int Get_Member_Var() { return m_someMemberVar; }
     void Print_Stuff();

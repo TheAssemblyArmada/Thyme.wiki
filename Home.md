@@ -27,7 +27,7 @@ These are mostly placeholders as the wiki is very much a work in progress.
 [[Commit Messages]]  
 
 #### Code
-[[Thyme Style Guide]]
+[[Thyme Style Guide]]  
 [[Replacing Original Functions]]  
 [[Calling Original Functions]]  
 
