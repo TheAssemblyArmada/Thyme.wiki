@@ -28,7 +28,7 @@ These are the different casing styles that are used throughout the code. They wi
 
 #### General
 
-* C++11 is the language level the code must compile under, but only use features that aid readability or maintainability, not just to type less code and be more productive.
+* C++14 is the minimum language level the code must compile under, but only use features that aid readability or maintainability, not just to type less code and be more productive.
 * Indents use spaces, 4 spaces to be exact.
 * Lines are up to 125 characters long as it is the longest length GitHub diff viewer supports.
 
@@ -39,7 +39,7 @@ These are the different casing styles that are used throughout the code. They wi
 * Use /// doxygen blocks to do single inline documentation comments.
 * In general try and avoid comments after lines except for struct and class members.
 
-```C
+```C++
 /**
  * This is a description of the functions purpose
  */
@@ -68,7 +68,7 @@ SomeClass
 * Function calls to functions with many parameters should be laid out like conditional scopes if the line is looking too long.
 * Only use abbreviations in function names if they are likely to be well known or obvious. Not everyone will be a native English speaker.
 
-```C
+```C++
 void Empty_Cpp_Function();
 
 #ifdef __cplusplus
@@ -106,7 +106,7 @@ void Many_Param_Function(
 * Variable names should be at least partly self documenting, avoid brief names apart from things like 'i', 'j' and 'k' in nested for loops and 'it' for standard library container iterators.
 * Pointer and reference operators belong to the variable, not the type and certainly not somewhere in between.
 
-```C
+```C++
 int g_someGlobalVar;
 typedef void(*funcptr_t)();
 typedef int specialint_t;
@@ -147,8 +147,11 @@ void Some_Function(int some_parameter)
 * Small inline functions can either be declared within a class or if there are a lot of them declared with the "inline" keyword in the header outside the class declaration.
 * If you think you might ever derive from a class, you should probably declare a virtual destructor so that the correct destructor gets called no matter what type of pointer the class is accessed from. If its to reimplement an existing class within the game, you will need to match whatever the game does until Thyme is standalone.
 * Class constructor should used an initialisation list for all variables it is possible for. For long lists, one variable per line.
+* Declare methods first, then data members.
+* Methods should be declared as constructors and destructors first, then virtual methods, then operator overrides, then normal methods, then static methods.
+* Normal member variables should be declared first, then static member variables.
 
-```C
+```C++
 enum SomeEnumType
 {
    SOME_VALUE,
@@ -176,11 +179,14 @@ class SomeClass
 public:
     SomeClass();
     virtual ~SomeClass() {}
-
+    virtual void Some_Virtual+Method() = 0;
+    operator int() {}
     int Get_Member_Var() { return m_someMemberVar; }
     void Print_Stuff();
+    static void Do_Stuff() {}
 private:
     int m_someMemberVar;
+    static int s_someStaticVar;
 }
 
 // We want it inlined but not in the class declaration.
@@ -214,7 +220,7 @@ LotOMembers::LotOMembers() :
 * You don't need to access the previous value of an increment variable in a for loop so use the pre increment operator ```++i``` not post ```i++```.
 * New scopes at the same indent level should have new lines before and after them, but not at different indent levels.
 
-```C
+```C++
 void Function_With_Conditionals(const char *char_ptr, bool is_boolean, int flags)
 {
 
@@ -278,9 +284,8 @@ void Function_With_Conditionals(const char *char_ptr, bool is_boolean, int flags
 * Don't use bit shift operators to try and optimise multiplication or division of numbers that are a power of 2. Just write what you mean and rely on the compiler doing the micro optimisation. Use bit shift when you mean bit shift.
 * The remainder operator % does not work on negative numbers the way it does in some other languages. Best to cast to unsigned before using it if the value can possibly be negative or you know what it will do and expect it.
 * The ternary operator should have spaces around each part of the operator.
-* For long statements, put line breaks in before the operator.
 
-```C
+```C++
 void Some_Math_Function()
 {
    int j = 0;
@@ -290,13 +295,6 @@ void Some_Math_Function()
         some_very_long_named_bool = (i % 2) != 0;
         j += some_very_long_named_bool ? 50 : 25;
         j += i + i;
-
-        // Break styles if lines run long
-        j += some_very_long_named_bool
-            ? 50
-            : 25;
-        j += i
-            + i;
    }
 }
 
@@ -305,4 +303,16 @@ void Some_Math_Function()
 #### Data Variable definitions.
 
 * Static data should generally by defined at the top of a .cpp file or the top of a function if its static data local to that function.
-* Clang format can be disabled for a small block of code if you want it to be formatted a certain way with ```// clang-format off``` and ```// clang-format on``` directive comments.
+* Clang format can be disabled for a small block of code if you want it to be formatted a certain way with `// clang-format off` and `// clang-format on` directive comments.
+
+#### Templates
+
+* Prefer the use of `typename` in place of `class` for template defintions.
+
+```C++
+template <typename T>
+class SomeClass
+{
+    // Class declaration stuff.
+};
+```
