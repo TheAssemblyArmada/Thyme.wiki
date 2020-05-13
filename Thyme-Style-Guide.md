@@ -105,12 +105,14 @@ void Many_Param_Function(
 * As with function naming, be conservative with the use of abbreviations.
 * Variable names should be at least partly self documenting, avoid brief names apart from things like 'i', 'j' and 'k' in nested for loops and 'it' for standard library container iterators.
 * Pointer and reference operators belong to the variable, not the type and certainly not somewhere in between.
+* Use C99 standard sized types where fixed sizes are required, `int8_t` in place of `char`, `int16_t` in place of `short`, `int32_t` in place of `long` and 'u' prefixed versions for unsigned types. `char` or `const char` are acceptable where a string or printable characters are being held however.
+* In particular, do not use `long` as it varies in size between compilers on 64bit platforms.
+* Use `uintptr_t` if you need to treat a pointer as an integer.
 
 ```C++
 int g_someGlobalVar;
 typedef void(*funcptr_t)();
 typedef int specialint_t;
-
 
 int &g_someReference = g_someGlobalVar;
 int *g_somePointer = &g_someGlobalVar;
