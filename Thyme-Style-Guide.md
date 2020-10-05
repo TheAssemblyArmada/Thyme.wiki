@@ -1,7 +1,9 @@
 This is the Thyme style guide.  
-If you want to submit code, your pull requests will only be accepted if you follow this style.  
 
-We provide a clang format file that can be used to apply many of the aspects of this style guide automatically, but things like variable naming you will have to follow yourself.  
+If you want to submit code, your pull requests will only be accepted if you follow this style. At a minimum you will need to have applied clang format or your changes may not pass the CI checks.  
+
+We provide a clang format file that can be used to apply many of the aspects of this style guide automatically as well as a "format" build target if a version of clang-format is found installed, but things like variable naming you will have to follow yourself.  
+
 We are also aware that not all the existing code may adhere fully to the guide, we'll fix this as bugs are fixed or features are added that touch these files.  
 
 Don't submit pull requests that only fix style.
